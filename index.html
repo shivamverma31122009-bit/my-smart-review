@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivam Enterprise | Share your experience</title>
+<style>
+:root{--ink:#17133b;--pink:#ec168d;--orange:#ff9b16;--purple:#6517a8;--paper:#fffaf4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#fff4df,#f9eaff 55%,#fff);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
+main{width:min(100%,520px);background:#fff;border-radius:26px;box-shadow:0 18px 55px #2c14501c;overflow:hidden}
+header{padding:28px 24px 24px;text-align:center;background:linear-gradient(110deg,#ffb21b,#f52283 55%,#6e24bd);color:#fff}
+header .eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:30px;line-height:1.05;margin:10px 0}
+header p{margin:8px 0 0;font-size:15px}
+section{padding:22px 24px}
+.step{font-weight:800;margin:0 0 12px}
+.stars{display:flex;justify-content:center;gap:9px;margin:12px 0 5px}
+.star{border:0;background:#f2eff5;border-radius:14px;width:54px;height:54px;font-size:30px;color:#c8c2d0;cursor:pointer}
+.star.active{background:#fff3d5;color:#f5a400}
+.hint{text-align:center;color:#655d73;font-size:13px;min-height:18px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{border:1px solid #e7e0ed;background:#fff;border-radius:12px;padding:12px;text-align:left;color:var(--ink);font-size:14px;cursor:pointer}
+.choice.selected{border-color:var(--pink);background:#fff0f7;box-shadow:inset 0 0 0 1px var(--pink)}
+textarea{width:100%;min-height:76px;border:1px solid #e4ddea;border-radius:12px;padding:12px;font:14px Arial;resize:vertical}
+.review{background:#faf7ff;border:1px solid #e8ddf5;border-radius:14px;padding:14px;line-height:1.5;min-height:90px;font-size:14px}
+button.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,var(--purple),var(--pink));color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+button.secondary{width:100%;border:1px solid #dcd2e7;border-radius:14px;padding:13px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;margin-top:9px}
+.small{font-size:12px;color:#71697b;line-height:1.45;text-align:center;margin:12px 0 0}
+footer{padding:0 24px 24px;text-align:center;font-size:12px;color:#766d80}
+@media(max-width:390px){.star{width:46px;height:48px}.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">Shivam Enterprise</div>
+ <h1>How was your experience?</h1>
+ <p>Your honest feedback helps us improve.</p>
+</header>
+<section>
+ <p class="step">1. Choose your rating</p>
+ <div class="stars" role="group" aria-label="Choose a star rating">
+  <button class="star" data-rating="1" aria-label="1 star">★</button>
+  <button class="star" data-rating="2" aria-label="2 stars">★</button>
+  <button class="star" data-rating="3" aria-label="3 stars">★</button>
+  <button class="star" data-rating="4" aria-label="4 stars">★</button>
+  <button class="star" data-rating="5" aria-label="5 stars">★</button>
+ </div>
+ <div class="hint" id="ratingHint">Tap the number of stars that matches your experience.</div>
+</section>
+<section>
+ <p class="step">2. What stood out? (Choose what really happened)</p>
+ <div class="choices" id="choices">
+  <button class="choice" data-value="product quality">Product quality</button>
+  <button class="choice" data-value="reasonable pricing">Pricing</button>
+  <button class="choice" data-value="helpful customer service">Customer service</button>
+  <button class="choice" data-value="good product range">Product range</button>
+  <button class="choice" data-value="help choosing the right paint">Paint guidance</button>
+  <button class="choice" data-value="quick service">Quick service</button>
+ </div>
+</section>
+<section>
+ <p class="step">3. Add a detail (optional)</p>
+ <textarea id="detail" placeholder="Add a genuine detail about your visit..."></textarea>
+ <p class="step" style="margin-top:18px">Your review suggestion</p>
+ <div class="review" id="review" aria-live="polite">Choose a star rating and at least one thing that reflects your experience. Your suggested review will appear here.</div>
+ <button class="primary" id="copy">Copy review</button>
+ <button class="secondary" id="google">Continue to Google Reviews</button>
+ <p class="small">Please check and edit the wording so it accurately reflects your own experience before posting. Your rating and review are entirely your choice.</p>
+</section>
+<footer>Thank you for supporting Shivam Enterprise.</footer>
+</main>
+<script>
+const googleUrl = "https://maps.app.goo.gl/uSqCFk7VPzCXSHrY6";
+let rating = 0;
+const selected = new Set();
+const hints = ["","Thanks for sharing your experience.","Thanks. Your feedback helps us improve.","Thanks. Tell us what could have been better.","Glad you had a good experience. What stood out?","Wonderful! What did you appreciate most?"];
+const stars = [...document.querySelectorAll(".star")];
+const choices = [...document.querySelectorAll(".choice")];
+const hint = document.getElementById("ratingHint");
+const review = document.getElementById("review");
+function makeReview(){
+ if(!rating || selected.size===0){review.textContent="Choose a star rating and at least one thing that reflects your experience. Your suggested review will appear here.";return;}
+ const items=[...selected];
+ let opening = rating===5 ? "I had a very good experience at Shivam Enterprise." :
+               rating===4 ? "I had a good experience at Shivam Enterprise." :
+               rating===3 ? "My experience at Shivam Enterprise was okay." :
+               rating===2 ? "My experience at Shivam Enterprise could have been better." :
+                            "I was not satisfied with my experience at Shivam Enterprise.";
+ let sentence = " I appreciated " + items.join(", ") + ".";
+ let extra = document.getElementById("detail").value.trim();
+ review.textContent = opening + sentence + (extra ? " " + extra : "");
+}
+stars.forEach(btn=>btn.addEventListener("click",()=>{
+ rating=Number(btn.dataset.rating);
+ stars.forEach(s=>s.classList.toggle("active",Number(s.dataset.rating)<=rating));
+ hint.textContent=hints[rating];makeReview();
+}));
+choices.forEach(btn=>btn.addEventListener("click",()=>{
+ const v=btn.dataset.value;
+ if(selected.has(v)){selected.delete(v);btn.classList.remove("selected");}
+ else{selected.add(v);btn.classList.add("selected");}
+ makeReview();
+}));
+document.getElementById("detail").addEventListener("input",makeReview);
+document.getElementById("copy").addEventListener("click",async()=>{
+ const text=review.textContent;
+ if(!rating || selected.size===0){alert("Please choose a rating and at least one experience detail first.");return;}
+ try{await navigator.clipboard.writeText(text);alert("Review copied. You can paste and edit it on Google.");}
+ catch(e){alert("Please select and copy the review text manually.");}
+});
+document.getElementById("google").addEventListener("click",()=>window.open(googleUrl,"_blank","noopener"));
+</script>
+</body>
+</html>
