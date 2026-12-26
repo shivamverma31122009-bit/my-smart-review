@@ -1,11 +1,12 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shivam Enterprise | Share your experience</title>
+<title>Shivam Enterprise | Share Your Experience</title>
 <style>
-:root{--ink:#17133b;--pink:#ec168d;--orange:#ff9b16;--purple:#6517a8;--paper:#fffaf4}
+:root{--ink:#17133b;--pink:#ec168d;--purple:#6517a8}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#fff4df,#f9eaff 55%,#fff);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
 main{width:min(100%,520px);background:#fff;border-radius:26px;box-shadow:0 18px 55px #2c14501c;overflow:hidden}
@@ -15,6 +16,9 @@ h1{font-size:30px;line-height:1.05;margin:10px 0}
 header p{margin:8px 0 0;font-size:15px}
 section{padding:22px 24px}
 .step{font-weight:800;margin:0 0 12px}
+.lang{display:flex;gap:8px;margin-bottom:15px}
+.lang button{flex:1;padding:10px 5px;border:1px solid #e7e0ed;border-radius:10px;background:white;font-weight:bold;cursor:pointer}
+.lang button.active{background:#fff0f7;border-color:var(--pink);color:var(--pink)}
 .stars{display:flex;justify-content:center;gap:9px;margin:12px 0 5px}
 .star{border:0;background:#f2eff5;border-radius:14px;width:54px;height:54px;font-size:30px;color:#c8c2d0;cursor:pointer}
 .star.active{background:#fff3d5;color:#f5a400}
@@ -23,7 +27,7 @@ section{padding:22px 24px}
 .choice{border:1px solid #e7e0ed;background:#fff;border-radius:12px;padding:12px;text-align:left;color:var(--ink);font-size:14px;cursor:pointer}
 .choice.selected{border-color:var(--pink);background:#fff0f7;box-shadow:inset 0 0 0 1px var(--pink)}
 textarea{width:100%;min-height:76px;border:1px solid #e4ddea;border-radius:12px;padding:12px;font:14px Arial;resize:vertical}
-.review{background:#faf7ff;border:1px solid #e8ddf5;border-radius:14px;padding:14px;line-height:1.5;min-height:90px;font-size:14px}
+.review{background:#faf7ff;border:1px solid #e8ddf5;border-radius:14px;padding:14px;line-height:1.5;min-height:90px;font-size:14px;white-space:pre-wrap}
 button.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,var(--purple),var(--pink));color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
 button.secondary{width:100%;border:1px solid #dcd2e7;border-radius:14px;padding:13px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;margin-top:9px}
 .small{font-size:12px;color:#71697b;line-height:1.45;text-align:center;margin:12px 0 0}
@@ -35,82 +39,323 @@ footer{padding:0 24px 24px;text-align:center;font-size:12px;color:#766d80}
 <main>
 <header>
  <div class="eyebrow">Shivam Enterprise</div>
- <h1>How was your experience?</h1>
- <p>Your honest feedback helps us improve.</p>
+ <h1 id="heading">How was your experience?</h1>
+ <p id="subtitle">Your honest feedback helps us improve.</p>
 </header>
+
 <section>
- <p class="step">1. Choose your rating</p>
- <div class="stars" role="group" aria-label="Choose a star rating">
+ <div class="lang">
+  <button id="english" class="active">English</button>
+  <button id="hindi">हिन्दी</button>
+  <button id="hinglish">Hinglish</button>
+ </div>
+
+ <p class="step" id="step1">1. Choose your rating</p>
+ <div class="stars">
   <button class="star" data-rating="1" aria-label="1 star">★</button>
   <button class="star" data-rating="2" aria-label="2 stars">★</button>
   <button class="star" data-rating="3" aria-label="3 stars">★</button>
   <button class="star" data-rating="4" aria-label="4 stars">★</button>
   <button class="star" data-rating="5" aria-label="5 stars">★</button>
  </div>
- <div class="hint" id="ratingHint">Tap the number of stars that matches your experience.</div>
+ <div class="hint" id="ratingHint">Choose the stars that match your experience.</div>
 </section>
+
 <section>
- <p class="step">2. What stood out? (Choose what really happened)</p>
- <div class="choices" id="choices">
-  <button class="choice" data-value="product quality">Product quality</button>
-  <button class="choice" data-value="reasonable pricing">Pricing</button>
-  <button class="choice" data-value="helpful customer service">Customer service</button>
-  <button class="choice" data-value="good product range">Product range</button>
-  <button class="choice" data-value="help choosing the right paint">Paint guidance</button>
-  <button class="choice" data-value="quick service">Quick service</button>
+ <p class="step" id="step2">2. What stood out? (Choose what really happened)</p>
+ <div class="choices">
+  <button class="choice" data-value="quality">Product quality</button>
+  <button class="choice" data-value="price">Reasonable pricing</button>
+  <button class="choice" data-value="service">Customer service</button>
+  <button class="choice" data-value="range">Product range</button>
+  <button class="choice" data-value="guidance">Paint guidance</button>
+  <button class="choice" data-value="quick">Quick service</button>
  </div>
 </section>
+
 <section>
- <p class="step">3. Add a detail (optional)</p>
- <textarea id="detail" placeholder="Add a genuine detail about your visit..."></textarea>
- <p class="step" style="margin-top:18px">Your review suggestion</p>
- <div class="review" id="review" aria-live="polite">Choose a star rating and at least one thing that reflects your experience. Your suggested review will appear here.</div>
- <button class="primary" id="copy">Copy review</button>
+ <p class="step" id="step3">3. Add a detail (optional)</p>
+ <textarea id="detail" placeholder="Write something genuine about your visit..."></textarea>
+
+ <p class="step" style="margin-top:18px" id="reviewTitle">Your review suggestion</p>
+ <div class="review" id="review" aria-live="polite">Choose a rating and at least one feedback point.</div>
+
+ <button class="primary" id="generate">Generate Another Review</button>
+ <button class="secondary" id="copy">Copy Review</button>
  <button class="secondary" id="google">Continue to Google Reviews</button>
- <p class="small">Please check and edit the wording so it accurately reflects your own experience before posting. Your rating and review are entirely your choice.</p>
+
+ <p class="small" id="disclaimer">Please check and edit the suggestion so it accurately reflects your own experience before posting. Your rating and review are your choice.</p>
 </section>
-<footer>Thank you for supporting Shivam Enterprise.</footer>
+
+<footer id="footer">Thank you for supporting Shivam Enterprise.</footer>
 </main>
+
 <script>
-const googleUrl = "https://maps.app.goo.gl/uSqCFk7VPzCXSHrY6";
-let rating = 0;
-const selected = new Set();
-const hints = ["","Thanks for sharing your experience.","Thanks. Your feedback helps us improve.","Thanks. Tell us what could have been better.","Glad you had a good experience. What stood out?","Wonderful! What did you appreciate most?"];
-const stars = [...document.querySelectorAll(".star")];
-const choices = [...document.querySelectorAll(".choice")];
-const hint = document.getElementById("ratingHint");
-const review = document.getElementById("review");
-function makeReview(){
- if(!rating || selected.size===0){review.textContent="Choose a star rating and at least one thing that reflects your experience. Your suggested review will appear here.";return;}
- const items=[...selected];
- let opening = rating===5 ? "I had a very good experience at Shivam Enterprise." :
-               rating===4 ? "I had a good experience at Shivam Enterprise." :
-               rating===3 ? "My experience at Shivam Enterprise was okay." :
-               rating===2 ? "My experience at Shivam Enterprise could have been better." :
-                            "I was not satisfied with my experience at Shivam Enterprise.";
- let sentence = " I appreciated " + items.join(", ") + ".";
- let extra = document.getElementById("detail").value.trim();
- review.textContent = opening + sentence + (extra ? " " + extra : "");
+const googleUrl="https://maps.app.goo.gl/uSqCFk7VPzCXSHrY6";
+let rating=0;
+let language="en";
+let lastReview="";
+const selected=new Set();
+
+const words={
+en:{
+heading:"How was your experience?",
+subtitle:"Your honest feedback helps us improve.",
+step1:"1. Choose your rating",
+step2:"2. What stood out? (Choose what really happened)",
+step3:"3. Add a detail (optional)",
+reviewTitle:"Your review suggestion",
+placeholder:"Write something genuine about your visit...",
+generate:"Generate Another Review",
+copy:"Copy Review",
+google:"Continue to Google Reviews",
+disclaimer:"Please check and edit the suggestion so it accurately reflects your own experience before posting. Your rating and review are your choice.",
+footer:"Thank you for supporting Shivam Enterprise.",
+empty:"Choose a rating and at least one feedback point.",
+initialHint:"Choose the stars that match your experience.",
+hints:["","Thanks for sharing your feedback.","Your feedback helps us improve.","We appreciate your honest feedback.","Thanks for sharing your experience.","Wonderful! Thank you for your feedback."],
+choices:{quality:"Product quality",price:"Reasonable pricing",service:"Customer service",range:"Product range",guidance:"Paint guidance",quick:"Quick service"},
+openings:[
+["","My experience at Shivam Enterprise was very disappointing.","I was not satisfied with my visit to Shivam Enterprise.","My experience at Shivam Enterprise could have been better.","My experience at Shivam Enterprise was okay.","I had a good experience at Shivam Enterprise.","I had a very good experience at Shivam Enterprise."],
+["","Unfortunately, my visit to Shivam Enterprise did not meet my expectations.","I feel my experience at Shivam Enterprise could improve.","My visit to Shivam Enterprise was average.","Overall, I had a satisfactory experience at Shivam Enterprise.","I was happy with my experience at Shivam Enterprise.","I really enjoyed my experience at Shivam Enterprise."],
+["","I hope Shivam Enterprise improves its customer experience.","There is room for improvement at Shivam Enterprise.","My overall experience was neither very good nor very bad.","I had a decent experience at Shivam Enterprise.","I am pleased with my visit to Shivam Enterprise.","I had an excellent experience at Shivam Enterprise."]
+],
+features:{
+quality:["the product quality","the quality of the products","the available product quality"],
+price:["the reasonable pricing","the pricing","the value for money"],
+service:["the customer service","the helpful staff","the way I was attended to"],
+range:["the product variety","the available range","the variety of products"],
+guidance:["the paint guidance","the help with choosing paint","the product suggestions"],
+quick:["the quick service","the prompt service","the time taken for service"]
+},
+connectors:["I particularly appreciated","One thing I appreciated was","I liked","What stood out to me was","I was happy with"]
+},
+
+hi:{
+heading:"आपका अनुभव कैसा रहा?",
+subtitle:"आपकी ईमानदार राय हमें बेहतर बनने में मदद करती है।",
+step1:"1. अपनी रेटिंग चुनें",
+step2:"2. आपको क्या अच्छा लगा? (सही अनुभव चुनें)",
+step3:"3. कुछ और लिखें (वैकल्पिक)",
+reviewTitle:"आपके रिव्यू का सुझाव",
+placeholder:"अपने अनुभव के बारे में कुछ लिखें...",
+generate:"एक और रिव्यू बनाएं",
+copy:"रिव्यू कॉपी करें",
+google:"Google Reviews पर जाएं",
+disclaimer:"पोस्ट करने से पहले रिव्यू को जांचें और अपने असली अनुभव के अनुसार एडिट करें। रेटिंग और रिव्यू आपकी पसंद है।",
+footer:"Shivam Enterprise को सपोर्ट करने के लिए धन्यवाद।",
+empty:"अपनी रेटिंग और कम से कम एक अनुभव चुनें।",
+initialHint:"अपने अनुभव के अनुसार स्टार चुनें।",
+hints:["","अपनी राय साझा करने के लिए धन्यवाद।","आपकी राय हमें बेहतर बनने में मदद करती है।","आपकी ईमानदार राय हमारे लिए महत्वपूर्ण है।","अपना अनुभव साझा करने के लिए धन्यवाद।","बहुत अच्छा! आपकी राय के लिए धन्यवाद।"],
+choices:{quality:"प्रोडक्ट की क्वालिटी",price:"उचित कीमत",service:"ग्राहक सेवा",range:"प्रोडक्ट की वैरायटी",guidance:"पेंट की सलाह",quick:"जल्दी सर्विस"},
+openings:[
+["","Shivam Enterprise में मेरा अनुभव अच्छा नहीं रहा।","मैं Shivam Enterprise की सर्विस से संतुष्ट नहीं था।","मेरा अनुभव और बेहतर हो सकता था।","Shivam Enterprise में मेरा अनुभव ठीक-ठाक रहा।","Shivam Enterprise में मेरा अनुभव अच्छा रहा।","Shivam Enterprise में मेरा अनुभव बहुत अच्छा रहा।"],
+["","मुझे Shivam Enterprise में बेहतर अनुभव की उम्मीद थी।","मेरी विजिट उम्मीद के अनुसार नहीं रही।","मेरा अनुभव औसत रहा।","कुल मिलाकर मेरा अनुभव संतोषजनक रहा।","मैं अपनी विजिट से खुश हूँ।","मुझे यहाँ बहुत अच्छा अनुभव मिला।"],
+["","Shivam Enterprise में सुधार की गुंजाइश है।","मुझे यहाँ का अनुभव कुछ खास अच्छा नहीं लगा।","मेरा अनुभव न बहुत अच्छा था और न बहुत खराब।","मेरा अनुभव संतोषजनक रहा।","मुझे यहाँ आकर अच्छा लगा।","मुझे यहाँ का अनुभव बेहद पसंद आया।"]
+],
+features:{
+quality:["प्रोडक्ट की क्वालिटी","सामान की गुणवत्ता","प्रोडक्ट की अच्छी क्वालिटी"],
+price:["उचित कीमत","कीमत","मिलने वाली वैल्यू"],
+service:["ग्राहक सेवा","स्टाफ का व्यवहार","मिली हुई सर्विस"],
+range:["प्रोडक्ट की वैरायटी","उपलब्ध रेंज","सामान की वैरायटी"],
+guidance:["पेंट की सलाह","सही पेंट चुनने में मिली मदद","प्रोडक्ट की जानकारी"],
+quick:["जल्दी सर्विस","समय पर मिली सर्विस","तेज़ सर्विस"]
+},
+connectors:["मुझे खास तौर पर पसंद आया","मुझे अच्छा लगा","मैंने सराहा","मेरे लिए अच्छी बात थी","मुझे सबसे अच्छा लगा"]
+},
+
+hl:{
+heading:"Aapka experience kaisa raha?",
+subtitle:"Aapka honest feedback humein better banne mein help karta hai.",
+step1:"1. Apni rating choose karein",
+step2:"2. Aapko kya achha laga? (Jo sach mein hua wahi choose karein)",
+step3:"3. Kuch aur likhein (optional)",
+reviewTitle:"Aapke review ka suggestion",
+placeholder:"Apne visit ke baare mein kuch genuine likhein...",
+generate:"Generate Another Review",
+copy:"Copy Review",
+google:"Continue to Google Reviews",
+disclaimer:"Post karne se pehle review check aur edit karein. Wahi likhein jo aapke actual experience ko reflect karta ho. Rating aapki choice hai.",
+footer:"Shivam Enterprise ko support karne ke liye thank you!",
+empty:"Apni rating aur kam se kam ek feedback point choose karein.",
+initialHint:"Apne experience ke according stars choose karein.",
+hints:["","Apna feedback share karne ke liye thanks!","Aapka feedback humein improve karne mein help karta hai.","Aapki honest feedback ke liye thanks!","Apna experience share karne ke liye thanks!","Wonderful! Feedback ke liye thank you!"],
+choices:{quality:"Product quality",price:"Reasonable pricing",service:"Customer service",range:"Product range",guidance:"Paint guidance",quick:"Quick service"},
+openings:[
+["","Shivam Enterprise mein mera experience achha nahi raha.","Main Shivam Enterprise ki service se satisfied nahi tha.","Mera experience aur better ho sakta tha.","Shivam Enterprise mein mera experience average raha.","Shivam Enterprise mein mera experience achha raha.","Shivam Enterprise mein mera experience bahut achha raha."],
+["","Unfortunately, meri visit expectations ke according nahi thi.","Mujhe apne experience se thodi disappointment hui.","Mera overall experience theek-thaak raha.","Overall, mera experience satisfactory raha.","Main apni visit se kaafi happy hoon.","I really liked my experience at Shivam Enterprise."],
+["","I hope Shivam Enterprise apni service improve kare.","Yahan improvement ki thodi scope hai.","Mera experience na bahut achha tha na bahut kharab.","Mujhe yahan satisfactory experience mila.","Yahan aakar achha laga.","Mujhe yahan excellent experience mila."]
+],
+features:{
+quality:["product quality","products ki quality","achhi product quality"],
+price:["reasonable pricing","products ki pricing","value for money"],
+service:["customer service","staff ka behaviour","helpful staff"],
+range:["product variety","available product range","products ki variety"],
+guidance:["paint guidance","paint choose karne mein help","product suggestions"],
+quick:["quick service","fast service","prompt service"]
+},
+connectors:["Mujhe particularly pasand aaya","Mujhe sabse achha laga","I really appreciated","Main kaafi impressed hua","Mujhe achha laga"]
 }
+};
+
+const stars=[...document.querySelectorAll(".star")];
+const choiceButtons=[...document.querySelectorAll(".choice")];
+const review=document.getElementById("review");
+const hint=document.getElementById("ratingHint");
+const detail=document.getElementById("detail");
+
+function updateLanguage(){
+ const w=words[language];
+ document.documentElement.lang=language==="hi"?"hi":"en";
+ document.getElementById("heading").textContent=w.heading;
+ document.getElementById("subtitle").textContent=w.subtitle;
+ document.getElementById("step1").textContent=w.step1;
+ document.getElementById("step2").textContent=w.step2;
+ document.getElementById("step3").textContent=w.step3;
+ document.getElementById("reviewTitle").textContent=w.reviewTitle;
+ document.getElementById("generate").textContent=w.generate;
+ document.getElementById("copy").textContent=w.copy;
+ document.getElementById("google").textContent=w.google;
+ document.getElementById("disclaimer").textContent=w.disclaimer;
+ document.getElementById("footer").textContent=w.footer;
+ detail.placeholder=w.placeholder;
+
+ choiceButtons.forEach(btn=>{
+  btn.textContent=w.choices[btn.dataset.value];
+ });
+
+ hint.textContent=rating?w.hints[rating]:w.initialHint;
+
+ ["english","hindi","hinglish"].forEach(id=>{
+  document.getElementById(id).classList.remove("active");
+ });
+ document.getElementById(
+  language==="en"?"english":language==="hi"?"hindi":"hinglish"
+ ).classList.add("active");
+
+ generateReview();
+}
+
+function makeText(){
+ const w=words[language];
+ const openingSet=w.openings[Math.floor(Math.random()*w.openings.length)];
+ let result=openingSet[rating];
+
+ const keys=[...selected];
+ const features=keys.map(key=>{
+  const list=w.features[key];
+  return list[Math.floor(Math.random()*list.length)];
+ });
+
+ const connector=w.connectors[Math.floor(Math.random()*w.connectors.length)];
+
+ if(features.length===1){
+  result+=" "+connector+" "+features[0]+".";
+ }else if(features.length===2){
+  result+=" "+connector+" "+features[0]+" and "+features[1]+".";
+ }else{
+  result+=" "+connector+" "+features.slice(0,-1).join(", ")+" and "+features[features.length-1]+".";
+ }
+
+ const extra=detail.value.trim();
+ if(extra)result+=" "+extra;
+
+ return result;
+}
+
+function generateReview(){
+ const w=words[language];
+
+ if(!rating||selected.size===0){
+  review.textContent=w.empty;
+  return;
+ }
+
+ let result=makeText();
+ let attempts=0;
+
+ while(result===lastReview&&attempts<30){
+  result=makeText();
+  attempts++;
+ }
+
+ lastReview=result;
+ review.textContent=result;
+}
+
 stars.forEach(btn=>btn.addEventListener("click",()=>{
  rating=Number(btn.dataset.rating);
- stars.forEach(s=>s.classList.toggle("active",Number(s.dataset.rating)<=rating));
- hint.textContent=hints[rating];makeReview();
+
+ stars.forEach(s=>{
+  s.classList.toggle("active",Number(s.dataset.rating)<=rating);
+ });
+
+ hint.textContent=words[language].hints[rating];
+ lastReview="";
+ generateReview();
 }));
-choices.forEach(btn=>btn.addEventListener("click",()=>{
- const v=btn.dataset.value;
- if(selected.has(v)){selected.delete(v);btn.classList.remove("selected");}
- else{selected.add(v);btn.classList.add("selected");}
- makeReview();
+
+choiceButtons.forEach(btn=>btn.addEventListener("click",()=>{
+ const key=btn.dataset.value;
+
+ if(selected.has(key)){
+  selected.delete(key);
+  btn.classList.remove("selected");
+ }else{
+  selected.add(key);
+  btn.classList.add("selected");
+ }
+
+ lastReview="";
+ generateReview();
 }));
-document.getElementById("detail").addEventListener("input",makeReview);
-document.getElementById("copy").addEventListener("click",async()=>{
- const text=review.textContent;
- if(!rating || selected.size===0){alert("Please choose a rating and at least one experience detail first.");return;}
- try{await navigator.clipboard.writeText(text);alert("Review copied. You can paste and edit it on Google.");}
- catch(e){alert("Please select and copy the review text manually.");}
+
+detail.addEventListener("input",()=>{
+ lastReview="";
+ generateReview();
 });
-document.getElementById("google").addEventListener("click",()=>window.open(googleUrl,"_blank","noopener"));
+
+document.getElementById("generate").addEventListener("click",()=>{
+ generateReview();
+});
+
+document.getElementById("english").addEventListener("click",()=>{
+ language="en";
+ lastReview="";
+ updateLanguage();
+});
+
+document.getElementById("hindi").addEventListener("click",()=>{
+ language="hi";
+ lastReview="";
+ updateLanguage();
+});
+
+document.getElementById("hinglish").addEventListener("click",()=>{
+ language="hl";
+ lastReview="";
+ updateLanguage();
+});
+
+document.getElementById("copy").addEventListener("click",async()=>{
+ if(!rating||selected.size===0){
+  alert(words[language].empty);
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(review.textContent);
+  alert(language==="hi"?"रिव्यू कॉपी हो गया!":language==="hl"?"Review copy ho gaya!":"Review copied!");
+ }catch(e){
+  alert(language==="hi"?"कृपया रिव्यू मैन्युअली कॉपी करें।":language==="hl"?"Please review manually copy karein.":"Please copy the review manually.");
+ }
+});
+
+document.getElementById("google").addEventListener("click",()=>{
+ window.open(googleUrl,"_blank","noopener");
+});
+
+updateLanguage();
 </script>
 </body>
 </html>
